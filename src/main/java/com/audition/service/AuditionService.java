@@ -11,7 +11,7 @@ public class AuditionService {
 
     private final AuditionIntegrationClient auditionIntegrationClient;
 
-    public AuditionService(AuditionIntegrationClient auditionIntegrationClient) {
+    public AuditionService(final AuditionIntegrationClient auditionIntegrationClient) {
         this.auditionIntegrationClient = auditionIntegrationClient;
     }
 
@@ -30,8 +30,9 @@ public class AuditionService {
     public List<AuditionPostComment> getComments() {
         return auditionIntegrationClient.getComments();
     }
-    
-    public List<AuditionPostComment> getCommentsByPostId(final Integer postId, boolean isPostIdPassByPathVariable) {
+
+    public List<AuditionPostComment> getCommentsByPostId(final Integer postId,
+        final boolean isPostIdPassByPathVariable) {
         return auditionIntegrationClient.getCommentsByPostId(postId, isPostIdPassByPathVariable);
     }
 }

@@ -1,8 +1,17 @@
 package com.audition.common.constants;
 
-public interface AuditionApiConstants {
+public enum AuditionApiConstants {
 
-    public static final String REQUEST_PARAM_USER_ID = "?userId={userId}";
-    public static final String REQUEST_PARAM_POST_ID = "?postId={postId}";
+    REQUEST_PARAM_USER_ID("?userId={userId}"),
+    REQUEST_PARAM_POST_ID("?postId={postId}");
 
+    private final String value;
+
+    AuditionApiConstants(final String value) {
+        this.value = value;
+    }
+
+    public String value() {
+        return value;
+    }
 }

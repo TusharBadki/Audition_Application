@@ -1,6 +1,6 @@
 package com.audition.common.logging;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.ObjectUtils;
 import org.slf4j.Logger;
 import org.springframework.http.ProblemDetail;
 import org.springframework.stereotype.Component;
@@ -58,12 +58,30 @@ public class AuditionLogger {
     }
 
     private String createStandardProblemDetailMessage(final ProblemDetail standardProblemDetail) {
-        // TODO Add implementation here.
-        return StringUtils.EMPTY;
+        // TODO Add implementation here. :-> Done
+
+        final StringBuilder stringBuilder = new StringBuilder(100);
+        stringBuilder
+            .append("Api error occurred | type=")
+            .append(standardProblemDetail.getType())
+            .append(" | status=").append(standardProblemDetail.getStatus())
+            .append(" | title=").append(standardProblemDetail.getTitle())
+            .append(" | detail=").append(standardProblemDetail.getDetail())
+            .append(" | properties=").append(standardProblemDetail.getProperties());
+
+        if (ObjectUtils.isNotEmpty(standardProblemDetail.getProperties())) {
+            stringBuilder.append(" | properties=").append(standardProblemDetail.getProperties());
+        }
+        return stringBuilder.toString();
     }
 
     private String createBasicErrorResponseMessage(final Integer errorCode, final String message) {
-        // TODO Add implementation here.
-        return StringUtils.EMPTY;
+        // TODO Add implementation here. -> Done
+
+        return new StringBuilder()
+            .append("Api error occurred")
+            .append(" | status=").append(errorCode)
+            .append(" | message=").append(message)
+            .toString();
     }
 }

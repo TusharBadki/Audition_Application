@@ -11,7 +11,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class AuditionSecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(final HttpSecurity http) throws Exception {  // NOPMD
         http
             .authorizeHttpRequests(authorize -> authorize
                 .requestMatchers(EndpointRequest.to("info", "health")).permitAll()

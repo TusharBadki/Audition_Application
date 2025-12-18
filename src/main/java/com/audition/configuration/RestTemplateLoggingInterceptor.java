@@ -12,15 +12,16 @@ import org.springframework.http.client.ClientHttpResponse;
 public class RestTemplateLoggingInterceptor implements ClientHttpRequestInterceptor {
 
     @Override
-    public ClientHttpResponse intercept(HttpRequest request, byte[] body, ClientHttpRequestExecution execution)
+    public ClientHttpResponse intercept(final HttpRequest request, final byte[] body,
+        final ClientHttpRequestExecution execution)
         throws IOException {
         logRequestParameters(request, body);
-        ClientHttpResponse response = execution.execute(request, body);
+        final ClientHttpResponse response = execution.execute(request, body);
         logResponseStatus(response);
         return response;
     }
 
-    private void logRequestParameters(HttpRequest request, byte[] requestBody) {
+    private void logRequestParameters(final HttpRequest request, final byte[] requestBody) {
         log.info("Incoming request {} call for url '{}'", request.getMethod(), request.getURI());
 
         if (requestBody.length > 0) {
@@ -28,10 +29,10 @@ public class RestTemplateLoggingInterceptor implements ClientHttpRequestIntercep
         }
     }
 
-    private void logResponseStatus(ClientHttpResponse response) throws IOException {
+    private void logResponseStatus(final ClientHttpResponse response) throws IOException {
         log.info("Response status: {}", response.getStatusCode());
-        
-        byte[] responseBody = response.getBody().readAllBytes();
+
+        final byte[] responseBody = response.getBody().readAllBytes();
         if (responseBody.length > 0) {
             log.debug("Response Body: {}", new String(responseBody, StandardCharsets.UTF_8));
         }

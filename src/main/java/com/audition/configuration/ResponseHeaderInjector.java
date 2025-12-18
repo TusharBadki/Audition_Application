@@ -15,15 +15,17 @@ public class ResponseHeaderInjector extends OncePerRequestFilter {
 
     private final Tracer tracer;
 
-    public ResponseHeaderInjector(Tracer tracer) {
+    public ResponseHeaderInjector(final Tracer tracer) {
+        super();
         this.tracer = tracer;
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+    protected void doFilterInternal(final HttpServletRequest request, final HttpServletResponse response,
+        final FilterChain filterChain)
         throws IOException, ServletException {
 
-        TraceContext context = tracer.currentSpan() != null ? tracer.currentSpan().context() : null;
+        final TraceContext context = tracer.currentSpan() != null ? tracer.currentSpan().context() : null;
         if (context != null) {
             response.setHeader("X-Trace-Id", context.traceId());
             response.setHeader("X-Span-Id", context.spanId());
