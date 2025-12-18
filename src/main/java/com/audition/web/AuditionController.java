@@ -54,7 +54,7 @@ public class AuditionController {
     @NotBlank(message = "Post id cannot be blank")
     @Pattern(regexp = "^[1-9]\\d*$", message = "Post id must be a positive number") final String postId) {
 
-        // TODO Add input validation -> Done Tushar: Add validation here
+        // TODO Add input validation -> Done
         return auditionService.getPostByPostId(postId);
     }
 

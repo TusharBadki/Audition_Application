@@ -35,7 +35,7 @@ ext {
     set('springCloudVersion', "2022.0.1")
     set('logbackVersion', "1.4.5")
     set('slf4jVersion', "2.0.5")
-    set('springdocVersion', "2.0.2")
+    set('springdocVersion', "2.5.0")
 }
 
 dependencies {
@@ -54,7 +54,7 @@ dependencies {
     //implementation "io.micrometer:micrometer-registry-prometheus"
     //implementation "io.micrometer:context-propagation"
     //implementation "org.springframework.cloud:spring-cloud-starter-circuitbreaker-reactor-resilience4j"
-    //implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
 
 
     //Newly added dependencies
@@ -66,6 +66,9 @@ dependencies {
     implementation 'org.apache.commons:commons-lang3:3.18.0' //For ObjectUtils functionality
 
 
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "org.mockito:mockito-core"
+
     developmentOnly "org.springframework.boot:spring-boot-devtools"
     //runtimeOnly "io.micrometer:micrometer-registry-prometheus"  //Not needed
 
@@ -74,7 +77,6 @@ dependencies {
     implementation "ch.qos.logback:logback-core:${logbackVersion}"
     implementation "ch.qos.logback:logback-classic:${logbackVersion}"
 
-    testImplementation "org.springframework.boot:spring-boot-starter-test"
     testImplementation "io.projectreactor:reactor-test"
 
 }
