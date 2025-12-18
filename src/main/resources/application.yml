@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: audition-api
+  config:
+    import: "optional:configserver:"
+  main:
+    allow-bean-definition-overriding: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+  mvc:
+    throw-exception-if-no-handler-found: true
+  sleuth:
+    sampler:
+      probability: 1.0
+  security:
+    user:
+      name: ${USERNAME}  # Implemented basic auth, this details can be store in secret manager, currently saved in environment file
+      password: ${PASSWORD}
+
+info:
+  app:
+    name: audition-api
+    version: 1.0.0
+    description: "Audition API build in Java 17, Spring Boot 3"
+
+server:
+  max-http-request-header-size: 16KB
+  port: 8082
+  servlet:
+    context-path: /audition-api
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: '*' #TODO enable only info and health for security purposes. Consider that we may want to still access other actuator endpoints securely. -> Done
+  endpoint:
+    info:
+      enabled: true
+    health:
+      show-details: when_authorized
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
+
+api:
+  jsonplaceholder:
+    base-url: https://jsonplaceholder.typicode.com
+    posts-path: /posts
+    comments-path: /comments
